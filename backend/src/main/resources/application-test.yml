@@ -1,0 +1,29 @@
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    # Testcontainers' JDBC support: this URL spins up a throwaway MySQL 8
+    # container for the test run and tears it down afterward. Using the real
+    # engine (not H2) because the schema relies on MySQL-only DDL that H2's
+    # MySQL mode can't parse — see pom.xml's testcontainers dependency note.
+    url: jdbc:tc:mysql:8.0:///retailflow
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Tests reset to the migrated+seeded baseline before each test method
+    # (DatabaseResetTestExecutionListener) so integration tests can't leak
+    # state into each other through the shared database. clean() is disabled
+    # by default in Flyway 10 — re-enable it for the test profile only.
+    clean-disabled: false
+
+# Mobile money: the built-in simulator, confirming instantly so the
+# initiate → confirm → checkout flow can be exercised without a timed wait.
+retailflow:
+  mobile-money:
+    provider: simulated
+    simulated-confirm-seconds: 0

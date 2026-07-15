@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   RetailFlow design tokens
+   Neutral base: cool zinc.  Brand accent: iris (periwinkle-violet),
+   kept distinct from every semantic status hue so meaning never blurs.
+   ============================================================ */
+:root {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --radius: 0.625rem;
+
+  --bg: 240 20% 99%;
+  --surface: 0 0% 100%;
+  --surface-2: 240 11% 96%;
+  --border: 240 10% 92%;
+  --input: 240 10% 89%;
+  --ring: 240 60% 60%;
+  --fg: 240 10% 11%;
+  --muted: 240 11% 96%;
+  --muted-fg: 240 5% 40%;
+
+  --brand: 240 60% 60%;
+  --brand-fg: 0 0% 100%;
+  --brand-subtle: 240 70% 96%;
+
+  --success: 142 71% 36%;
+  --success-subtle: 141 79% 93%;
+  --warning: 32 95% 44%;
+  --warning-subtle: 48 96% 89%;
+  --danger: 0 72% 51%;
+  --danger-subtle: 0 93% 94%;
+  --info: 221 83% 53%;
+  --info-subtle: 214 95% 93%;
+}
+
+.dark {
+  --bg: 240 16% 5%;
+  --surface: 240 14% 9%;
+  --surface-2: 240 12% 13%;
+  --border: 240 11% 18%;
+  --input: 240 11% 22%;
+  --ring: 240 82% 71%;
+  --fg: 240 10% 93%;
+  --muted: 240 12% 13%;
+  --muted-fg: 240 6% 62%;
+
+  --brand: 240 82% 71%;
+  --brand-fg: 240 30% 10%;
+  --brand-subtle: 240 36% 18%;
+
+  --success: 142 64% 48%;
+  --success-subtle: 142 40% 14%;
+  --warning: 35 92% 56%;
+  --warning-subtle: 32 50% 15%;
+  --danger: 0 84% 64%;
+  --danger-subtle: 0 50% 16%;
+  --info: 213 90% 64%;
+  --info-subtle: 221 50% 17%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased;
+    font-feature-settings: "ss01", "cv01";
+  }
+  /* The product's soul is its numbers — give them their own treatment:
+     mono face, tabular + lined figures so columns and totals always align. */
+  .tnum {
+    font-family: var(--font-mono);
+    font-feature-settings: "tnum", "lnum";
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-bg;
+  }
+}
+
+@layer utilities {
+  /* Skeleton shimmer used by loading states */
+  .skeleton {
+    @apply relative overflow-hidden bg-surface-2;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--fg) / 0.05),
+      transparent
+    );
+    animation: shimmer 1.4s infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton::after {
+      animation: none;
+    }
+    * {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}

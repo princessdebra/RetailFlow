@@ -1,0 +1,5 @@
+# Globally register the database-reset listener so every Spring integration
+# test starts from the migrated + seeded baseline. Spring merges this with its
+# default TestExecutionListeners; no per-class @TestExecutionListeners needed.
+org.springframework.test.context.TestExecutionListener=\
+com.retailflow.pos.testsupport.DatabaseResetTestExecutionListener

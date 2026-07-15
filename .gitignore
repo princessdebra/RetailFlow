@@ -1,0 +1,25 @@
+# Top-level safety net. Each section also has its own .gitignore
+# (frontend/.gitignore, backend/.gitignore) with the authoritative rules.
+
+# Node / Next.js (frontend)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Java / Maven (backend)
+target/
+*.class
+
+# Secrets & local env (never commit)
+.env
+.env.local
+.env.*.local
+
+# Logs / OS / IDE
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
